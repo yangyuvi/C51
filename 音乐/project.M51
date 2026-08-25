@@ -1,0 +1,185 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        07/15/2023  01:02:13  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+E:\BAIDUNETDISKDOWNLOAD\C51\BIN\BL51.EXE main.obj, Timer0.obj, Delay.obj TO project RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  Timer0.obj (TIMER0)
+  Delay.obj (DELAY)
+  E:\BAIDUNETDISKDOWNLOAD\C51\LIB\C51S.LIB (?C_STARTUP)
+  E:\BAIDUNETDISKDOWNLOAD\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0059H     UNIT         ?DT?MAIN
+            DATA    0061H     0002H     UNIT         ?DT?DELAY
+            IDATA   0063H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+                    000EH     07F2H                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     005DH     UNIT         ?C_INITSEG
+            CODE    08E9H     0031H     UNIT         ?PR?TIMER0_ROUNTINE?MAIN
+            CODE    091AH     0029H     UNIT         ?PR?MAIN?MAIN
+            CODE    0943H     0018H     UNIT         ?PR?_DELAY?DELAY
+            CODE    095BH     0017H     UNIT         ?PR?TIMER0INIT?TIMER0
+
+
+
+OVERLAY MAP OF MODULE:   project (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?TIMER0INIT?TIMER0
+  +--> ?PR?_DELAY?DELAY
+
+
+
+SYMBOL TABLE OF MODULE:  project (MAIN)
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/15/2023  01:02:13  PAGE 2
+
+
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  D:0008H         PUBLIC        Music
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  B:0090H.0       PUBLIC        BEEP
+  C:091AH         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:0088H.4       PUBLIC        TR0
+  D:00C8H         PUBLIC        T2CON
+  D:0017H         PUBLIC        MusicSelect
+  C:08E9H         PUBLIC        Timer0_Rountine
+  D:0018H         PUBLIC        FreqSelect
+  D:00D0H         PUBLIC        PSW
+  D:0019H         PUBLIC        FreqTable
+  -------         PROC          MAIN
+  C:091AH         LINE#         11
+  C:091AH         LINE#         12
+  C:091AH         LINE#         13
+  C:091DH         LINE#         14
+  C:091DH         LINE#         15
+  C:091DH         LINE#         16
+  C:0927H         LINE#         17
+  C:0929H         LINE#         18
+  C:092BH         LINE#         19
+  C:0932H         LINE#         20
+  C:0934H         LINE#         21
+  C:093BH         LINE#         22
+  C:093DH         LINE#         23
+  C:093FH         LINE#         24
+  C:093FH         LINE#         25
+  C:0941H         LINE#         26
+  -------         ENDPROC       MAIN
+  -------         PROC          TIMER0_ROUNTINE
+  C:08E9H         LINE#         31
+  C:08F8H         LINE#         33
+  C:0907H         LINE#         34
+  C:090BH         LINE#         35
+  C:090DH         LINE#         36
+  -------         ENDPROC       TIMER0_ROUNTINE
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        TIMER0
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  B:00A8H.7       PUBLIC        EA
+  D:00A8H         PUBLIC        IE
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/15/2023  01:02:13  PAGE 3
+
+
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  B:00A8H.1       PUBLIC        ET0
+  B:0088H.5       PUBLIC        TF0
+  C:095BH         PUBLIC        Timer0Init
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:00B8H.1       PUBLIC        PT0
+  B:0088H.4       PUBLIC        TR0
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          TIMER0INIT
+  C:095BH         LINE#         9
+  C:095BH         LINE#         10
+  C:095BH         LINE#         11
+  C:095EH         LINE#         12
+  C:0961H         LINE#         13
+  C:0964H         LINE#         14
+  C:0967H         LINE#         15
+  C:0969H         LINE#         16
+  C:096BH         LINE#         17
+  C:096DH         LINE#         18
+  C:096FH         LINE#         19
+  C:0971H         LINE#         20
+  -------         ENDPROC       TIMER0INIT
+  -------         ENDMOD        TIMER0
+
+  -------         MODULE        DELAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0943H         PUBLIC        _Delay
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0061H         SYMBOL        i
+  D:0062H         SYMBOL        j
+  -------         ENDDO         
+  C:0943H         LINE#         3
+  C:0943H         LINE#         4
+  C:0943H         LINE#         6
+  C:0947H         LINE#         7
+  C:094AH         LINE#         8
+  C:094DH         LINE#         10
+  C:094DH         LINE#         11
+  C:0950H         LINE#         12
+  C:0953H         LINE#         13
+  C:0958H         LINE#         14
+  C:095AH         LINE#         15
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        DELAY
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 00E8H BYTE (11%) *
+******************************************************************************
+
+Program Size: data=100.0 xdata=0 code=376
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/15/2023  01:02:13  PAGE 4
+
+
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,393 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        07/18/2023  20:40:16  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+E:\BAIDUNETDISKDOWNLOAD\C51\BIN\BL51.EXE main.obj, I2C.obj, AT24C02.obj, Delay.obj, Nixie.obj, UART.obj TO project RAMSI
+>> ZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  I2C.obj (I2C)
+  AT24C02.obj (AT24C02)
+  Delay.obj (DELAY)
+  Nixie.obj (NIXIE)
+  UART.obj (UART)
+  E:\BAIDUNETDISKDOWNLOAD\C51\LIB\C51S.LIB (?C_STARTUP)
+  E:\BAIDUNETDISKDOWNLOAD\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000AH     UNIT         ?DT?NIXIE
+            DATA    0012H     0003H     UNIT         _DATA_GROUP_
+            DATA    0015H     0002H     UNIT         ?DT?DELAY
+            DATA    0017H     0001H     UNIT         ?DT?MAIN
+            IDATA   0018H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0043H     UNIT         ?PR?_NIXIE?NIXIE
+            CODE    08CFH     0033H     UNIT         ?PR?_AT24C02_READBYTE?AT24C02
+            CODE    0902H     0029H     UNIT         ?PR?_I2C_SENDBYTE?I2C
+            CODE    092BH     0028H     UNIT         ?PR?MAIN?MAIN
+            CODE    0953H     0024H     UNIT         ?PR?_AT24C02_WRITEBYTE?AT24C02
+            CODE    0977H     001EH     UNIT         ?PR?I2C_RECEIVEBYTE?I2C
+            CODE    0995H     0018H     UNIT         ?PR?_DELAY?DELAY
+            CODE    09ADH     0017H     UNIT         ?PR?UARTINIT?UART
+            CODE    09C4H     000DH     UNIT         ?C_INITSEG
+            CODE    09D1H     000CH     UNIT         ?PR?I2C_RECEIVEACK?I2C
+            CODE    09DDH     000AH     UNIT         ?PR?_I2C_SENDACK?I2C
+            CODE    09E7H     0008H     UNIT         ?PR?_UARTSENDBYTE?UART
+            CODE    09EFH     0007H     UNIT         ?PR?I2C_START?I2C
+            CODE    09F6H     0007H     UNIT         ?PR?I2C_STOP?I2C
+
+
+
+OVERLAY MAP OF MODULE:   project (MAIN)
+
+
+SEGMENT                                  DATA_GROUP 
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 2
+
+
+  +--> CALLED SEGMENT                  START    LENGTH
+------------------------------------------------------
+?C_C51STARTUP                          -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                          -----    -----
+  +--> ?PR?UARTINIT?UART
+  +--> ?PR?_AT24C02_WRITEBYTE?AT24C02
+  +--> ?PR?_DELAY?DELAY
+  +--> ?PR?_AT24C02_READBYTE?AT24C02
+  +--> ?PR?_UARTSENDBYTE?UART
+
+?PR?_AT24C02_WRITEBYTE?AT24C02         0012H    0003H
+  +--> ?PR?I2C_START?I2C
+  +--> ?PR?_I2C_SENDBYTE?I2C
+  +--> ?PR?I2C_RECEIVEACK?I2C
+  +--> ?PR?I2C_STOP?I2C
+
+?PR?_AT24C02_READBYTE?AT24C02          0012H    0002H
+  +--> ?PR?I2C_START?I2C
+  +--> ?PR?_I2C_SENDBYTE?I2C
+  +--> ?PR?I2C_RECEIVEACK?I2C
+  +--> ?PR?I2C_RECEIVEBYTE?I2C
+  +--> ?PR?_I2C_SENDACK?I2C
+  +--> ?PR?I2C_STOP?I2C
+
+
+
+SYMBOL TABLE OF MODULE:  project (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:092BH         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  D:0017H         PUBLIC        Data
+  -------         PROC          MAIN
+  C:092BH         LINE#         8
+  C:092BH         LINE#         9
+  C:092BH         LINE#         10
+  C:092EH         LINE#         11
+  C:0937H         LINE#         12
+  C:093EH         LINE#         13
+  C:0945H         LINE#         15
+  C:0945H         LINE#         16
+  C:0945H         LINE#         17
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 3
+
+
+  C:094AH         LINE#         18
+  C:0951H         LINE#         19
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        I2C
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  B:00A0H.1       PUBLIC        I2C_SCL
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:09EFH         PUBLIC        I2C_Start
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  C:09DDH         PUBLIC        _I2C_SendAck
+  C:0902H         PUBLIC        _I2C_SendByte
+  C:09F6H         PUBLIC        I2C_Stop
+  D:00C8H         PUBLIC        T2CON
+  B:00A0H.0       PUBLIC        I2C_SDA
+  C:09D1H         PUBLIC        I2C_ReceiveAck
+  D:00D0H         PUBLIC        PSW
+  C:0977H         PUBLIC        I2C_ReceiveByte
+  -------         PROC          I2C_START
+  C:09EFH         LINE#         12
+  C:09EFH         LINE#         13
+  C:09EFH         LINE#         14
+  C:09F1H         LINE#         15
+  C:09F3H         LINE#         16
+  C:09F5H         LINE#         17
+  -------         ENDPROC       I2C_START
+  -------         PROC          I2C_STOP
+  C:09F6H         LINE#         24
+  C:09F6H         LINE#         25
+  C:09F6H         LINE#         26
+  C:09F8H         LINE#         27
+  C:09FAH         LINE#         28
+  C:09FCH         LINE#         29
+  -------         ENDPROC       I2C_STOP
+  -------         PROC          _I2C_SENDBYTE
+  D:0005H         SYMBOL        Byte
+  -------         DO            
+  D:0003H         SYMBOL        i
+  -------         ENDDO         
+  C:0902H         LINE#         36
+  C:0904H         LINE#         37
+  C:0904H         LINE#         39
+  C:0906H         LINE#         40
+  C:0922H         LINE#         41
+  C:0924H         LINE#         42
+  C:0926H         LINE#         43
+  C:092AH         LINE#         44
+  -------         ENDPROC       _I2C_SENDBYTE
+  -------         PROC          I2C_RECEIVEBYTE
+  -------         DO            
+  D:0006H         SYMBOL        i
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 4
+
+
+  D:0007H         SYMBOL        Byte
+  -------         ENDDO         
+  C:0977H         LINE#         51
+  C:0977H         LINE#         52
+  C:0977H         LINE#         53
+  C:0979H         LINE#         54
+  C:097BH         LINE#         55
+  C:097CH         LINE#         56
+  C:097EH         LINE#         57
+  C:098EH         LINE#         58
+  C:0990H         LINE#         59
+  C:0994H         LINE#         60
+  C:0994H         LINE#         61
+  -------         ENDPROC       I2C_RECEIVEBYTE
+  -------         PROC          _I2C_SENDACK
+  D:0007H         SYMBOL        AckBit
+  C:09DDH         LINE#         68
+  C:09DDH         LINE#         69
+  C:09DDH         LINE#         70
+  C:09E2H         LINE#         71
+  C:09E4H         LINE#         72
+  C:09E6H         LINE#         74
+  -------         ENDPROC       _I2C_SENDACK
+  -------         PROC          I2C_RECEIVEACK
+  -------         DO            
+  D:0007H         SYMBOL        AckBit
+  -------         ENDDO         
+  C:09D1H         LINE#         81
+  C:09D1H         LINE#         82
+  C:09D1H         LINE#         84
+  C:09D3H         LINE#         85
+  C:09D5H         LINE#         86
+  C:09DAH         LINE#         87
+  C:09DCH         LINE#         88
+  C:09DCH         LINE#         89
+  -------         ENDPROC       I2C_RECEIVEACK
+  -------         ENDMOD        I2C
+
+  -------         MODULE        AT24C02
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  C:08CFH         PUBLIC        _AT24C02_ReadByte
+  D:00B8H         PUBLIC        IP
+  C:0953H         PUBLIC        _AT24C02_WriteByte
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _AT24C02_WRITEBYTE
+  D:0012H         SYMBOL        WordAddress
+  D:0013H         SYMBOL        Data
+  C:0953H         LINE#         13
+  C:0959H         LINE#         14
+  C:0959H         LINE#         15
+  C:095CH         LINE#         16
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 5
+
+
+  C:0961H         LINE#         17
+  C:0964H         LINE#         18
+  C:0969H         LINE#         19
+  C:096CH         LINE#         20
+  C:0971H         LINE#         21
+  C:0974H         LINE#         22
+  -------         ENDPROC       _AT24C02_WRITEBYTE
+  -------         PROC          _AT24C02_READBYTE
+  D:0012H         SYMBOL        WordAddress
+  -------         DO            
+  D:0013H         SYMBOL        Data
+  -------         ENDDO         
+  C:08CFH         LINE#         30
+  C:08D1H         LINE#         31
+  C:08D1H         LINE#         34
+  C:08D4H         LINE#         35
+  C:08D9H         LINE#         36
+  C:08DCH         LINE#         37
+  C:08E1H         LINE#         38
+  C:08E4H         LINE#         39
+  C:08E7H         LINE#         40
+  C:08EFH         LINE#         41
+  C:08F2H         LINE#         42
+  C:08F7H         LINE#         43
+  C:08FCH         LINE#         44
+  C:08FFH         LINE#         45
+  C:0901H         LINE#         46
+  -------         ENDPROC       _AT24C02_READBYTE
+  -------         ENDMOD        AT24C02
+
+  -------         MODULE        DELAY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0995H         PUBLIC        _Delay
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0015H         SYMBOL        i
+  D:0016H         SYMBOL        j
+  -------         ENDDO         
+  C:0995H         LINE#         3
+  C:0995H         LINE#         4
+  C:0995H         LINE#         6
+  C:0999H         LINE#         7
+  C:099CH         LINE#         8
+  C:099FH         LINE#         10
+  C:099FH         LINE#         11
+  C:09A2H         LINE#         12
+  C:09A5H         LINE#         13
+  C:09AAH         LINE#         14
+  C:09ACH         LINE#         15
+  -------         ENDPROC       _DELAY
+  -------         ENDMOD        DELAY
+
+  -------         MODULE        NIXIE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:088CH         PUBLIC        _Nixie
+  D:0080H         PUBLIC        P0
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 6
+
+
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00C8H         PUBLIC        T2CON
+  D:0008H         PUBLIC        NixieTable
+  B:00A0H.3       PUBLIC        seg1
+  B:00A0H.2       PUBLIC        seg2
+  B:00A0H.1       PUBLIC        seg3
+  B:00A0H.0       PUBLIC        seg4
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _NIXIE
+  D:0007H         SYMBOL        Location
+  D:0004H         SYMBOL        Number
+  C:088CH         LINE#         13
+  C:088CH         LINE#         14
+  C:088CH         LINE#         16
+  C:089BH         LINE#         17
+  C:089BH         LINE#         18
+  C:08A1H         LINE#         19
+  C:08ABH         LINE#         20
+  C:08B5H         LINE#         21
+  C:08BDH         LINE#         22
+  C:08BDH         LINE#         23
+  C:08C4H         LINE#         24
+  C:08CBH         LINE#         25
+  C:08CEH         LINE#         26
+  -------         ENDPROC       _NIXIE
+  -------         ENDMOD        NIXIE
+
+  -------         MODULE        UART
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  B:0098H.1       PUBLIC        TI
+  D:0099H         PUBLIC        SBUF
+  D:0087H         PUBLIC        PCON
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:09ADH         PUBLIC        UartInit
+  C:09E7H         PUBLIC        _UartSendByte
+  B:00A8H.3       PUBLIC        ET1
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  B:0088H.6       PUBLIC        TR1
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          UARTINIT
+  C:09ADH         LINE#         9
+  C:09ADH         LINE#         10
+  C:09ADH         LINE#         11
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  20:40:16  PAGE 7
+
+
+  C:09B0H         LINE#         12
+  C:09B3H         LINE#         13
+  C:09B6H         LINE#         14
+  C:09B9H         LINE#         15
+  C:09BCH         LINE#         16
+  C:09BFH         LINE#         17
+  C:09C1H         LINE#         18
+  C:09C3H         LINE#         19
+  -------         ENDPROC       UARTINIT
+  -------         PROC          _UARTSENDBYTE
+  D:0007H         SYMBOL        Byte
+  C:09E7H         LINE#         26
+  C:09E7H         LINE#         27
+  C:09E7H         LINE#         28
+  C:09E9H         LINE#         29
+  C:09ECH         LINE#         30
+  C:09EEH         LINE#         31
+  -------         ENDPROC       _UARTSENDBYTE
+  -------         ENDMOD        UART
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_NIXIE?NIXIE
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0170H BYTE (17%) *
+******************************************************************************
+
+Program Size: data=25.0 xdata=0 code=512
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)

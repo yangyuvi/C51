@@ -1,0 +1,139 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        07/18/2023  17:51:14  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+E:\BAIDUNETDISKDOWNLOAD\C51\BIN\BL51.EXE main.obj, external.obj TO project RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  external.obj (EXTERNAL)
+  E:\BAIDUNETDISKDOWNLOAD\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+                    0006H     000DH                  *** GAP ***
+            CODE    0013H     0003H     ABSOLUTE     
+                    0016H     07EAH                  *** GAP ***
+            CODE    0800H     000FH     UNIT         ?PR?INITINTERRUPT?EXTERNAL
+            CODE    080FH     000CH     UNIT         ?C_C51STARTUP
+            CODE    081BH     0005H     UNIT         ?PR?MAIN?MAIN
+            CODE    0820H     0003H     UNIT         ?PR?EXTERNAL0_HANDLER?MAIN
+            CODE    0823H     0003H     UNIT         ?PR?EXTERNAL1_HANDLER?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   project (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN
+  +--> ?PR?INITINTERRUPT?EXTERNAL
+
+
+
+SYMBOL TABLE OF MODULE:  project (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  17:51:14  PAGE 2
+
+
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00A0H.4       PUBLIC        LED1
+  B:00A0H.5       PUBLIC        LED2
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:0820H         PUBLIC        External0_Handler
+  C:0823H         PUBLIC        External1_Handler
+  C:081BH         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          MAIN
+  C:081BH         LINE#         6
+  C:081BH         LINE#         7
+  C:081BH         LINE#         8
+  C:081EH         LINE#         9
+  C:081EH         LINE#         10
+  C:081EH         LINE#         12
+  -------         ENDPROC       MAIN
+  -------         PROC          EXTERNAL0_HANDLER
+  C:0820H         LINE#         16
+  C:0820H         LINE#         18
+  C:0822H         LINE#         19
+  -------         ENDPROC       EXTERNAL0_HANDLER
+  -------         PROC          EXTERNAL1_HANDLER
+  C:0823H         LINE#         20
+  C:0823H         LINE#         22
+  C:0825H         LINE#         23
+  -------         ENDPROC       EXTERNAL1_HANDLER
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        EXTERNAL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  B:00A8H.7       PUBLIC        EA
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:00A8H.0       PUBLIC        EX0
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.2       PUBLIC        EX1
+  B:0088H.2       PUBLIC        IT1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  D:00C8H         PUBLIC        T2CON
+  C:0800H         PUBLIC        InitInterrupt
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          INITINTERRUPT
+  C:0800H         LINE#         4
+  C:0800H         LINE#         5
+  C:0800H         LINE#         6
+  C:0802H         LINE#         7
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/18/2023  17:51:14  PAGE 3
+
+
+  C:0804H         LINE#         8
+  C:0806H         LINE#         10
+  C:0808H         LINE#         11
+  C:080AH         LINE#         12
+  C:080CH         LINE#         13
+  C:080EH         LINE#         14
+  -------         ENDPROC       INITINTERRUPT
+  -------         ENDMOD        EXTERNAL
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0020H BYTE ( 1%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=47
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
